@@ -1,0 +1,29 @@
+{
+  "name": "blink-safari",
+  "productName": "Blink Safari",
+  "version": "1.0.0",
+  "description": "A one-minute photo safari. Your blink is the shutter. Built on the Presage SmartSpectra SDK.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "replay": "npm run build && electron . --replay",
+    "keyboard": "npm run build && electron . --keyboard",
+    "test": "node --test test/*.test.js",
+    "test:app": "npm run build && node test/app/run.js"
+  },
+  "engines": { "node": ">=22.12" },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@fontsource/londrina-solid": "5.3.1",
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

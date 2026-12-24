@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink Safari</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="permit">
+<svg width="0" height="0" aria-hidden="true"><symbol id="sun" viewBox="0 0 40 40"><path d="M20 1l4 7 8-3 0 8 8 3-5 6 4 7-8 1-1 8-7-4-6 5-4-7-8 0 2-8-6-5 7-4 0-8 8 2z"/></symbol></svg>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="lids" aria-hidden="true"><i></i><i></i></div>
+
+<header id="hud">
+  <div id="source">
+    <strong id="badge"></strong>
+    <span id="badge-long"></span>
+    <canvas id="strip" width="440" height="76" aria-hidden="true"></canvas>
+    <span id="strip-note"></span>
+  </div>
+  <div id="tools">
+    <span id="clock" aria-hidden="true"></span>
+    <button id="mute" type="button" aria-pressed="false">Sound on</button>
+    <button id="stop" type="button">Stop</button>
+  </div>
+</header>
+
+<main>
+  <section id="permit" class="screen">
+    <div class="poster">
+      <h1>Blink Safari</h1>
+      <p class="lead">An animal pops up. Blink. That was the shutter.</p>
+      <p>Your eyelids are the only button you need. One round takes a minute, and an extra blink costs you nothing, until the owl comes.</p>
+    </div>
+    <form class="card" id="permit-card">
+      <h2>Camera permit</h2>
+      <dl>
+        <dt>What is measured</dt>
+        <dd>If your eyes are open or closed, and your expression, only to spot a smile. Nothing else is asked for.</dd>
+        <dt>What stays here</dt>
+        <dd>The camera picture. The game saves no pictures, video or scores. SmartSpectra keeps a technical log and a device key.</dd>
+        <dt>What goes out</dt>
+        <dd>SmartSpectra goes online to its maker, Presage: to check the key, register this computer, load models and count the scanning time. Its telemetry is off. Presage's privacy policy applies.</dd>
+        <dt>How long</dt>
+        <dd>Until you press Stop, or after a minute without a blink.</dd>
+      </dl>
+      <p id="key-note" hidden></p>
+      <p id="away-note" role="status" hidden></p>
+      <div class="actions">
+        <button class="main" type="button" id="go-live">Turn on the camera</button>
+        <button type="button" id="go-keyboard">Play with the keyboard</button>
+        <button type="button" id="go-replay">Watch a replay</button>
+      </div>
+      <p class="small">This is a game, not a medical tool. If you are under 13, ask a parent first.</p>
+    </form>
+  </section>
+
+  <section id="starting" class="screen low" hidden>
+    <div class="note"><h2>Waking the animals</h2><p id="starting-text">Starting the camera and SmartSpectra. The first time can take up to a minute.</p></div>
+  </section>
+
+  <section id="warmup" class="screen low" hidden>
+    <div class="note">
+      <h2>This frog copies you</h2>
+      <p id="warmup-how">Blink a few times, or smile. When it follows you, you are ready.</p>
+      <p class="count"><b id="blinks">0</b> <span id="blinks-word">blinks seen</span></p>
+      <p id="hint" role="status"></p>
+      <p>On safari, wait until the animal does something silly. Blink then: three suns.</p>
+      <div class="actions"><button class="main" type="button" id="begin">Start the safari</button></div>
+      <p class="small" id="handsfree">No hands? Close your eyes for about a second, until you hear a chime.</p>
+    </div>
+  </section>
+
+  <section id="round" class="screen" hidden>
+    <p id="toast" role="status"></p>
+    <p id="big" role="status"></p>
+    <ol id="slots" aria-label="Your photos"></ol>
+    <div id="paused" hidden><h2>Safari paused</h2><p id="paused-text"></p></div>
+  </section>
+
+  <section id="album" class="screen" hidden>
+    <div class="head">
+      <h2 id="rank"></h2>
+      <p id="score"></p>
+      <div class="actions"><button class="main" type="button" id="again">Go again</button><button type="button" id="finish">Finish</button></div>
+      <p class="small" id="again-how">No hands? Close your eyes for about a second, until you hear a chime.</p>
+    </div>
+    <ol id="prints"></ol>
+  </section>
+
+  <section id="problem" class="screen low" hidden>
+    <div class="note" role="alert">
+      <h2 id="problem-title"></h2><p id="problem-text"></p><p class="small" id="problem-detail"></p>
+      <div class="actions"><button class="main" type="button" id="retry">Try again</button><button type="button" id="problem-keyboard">Play with the keyboard</button><button type="button" id="problem-back">Back</button></div>
+    </div>
+  </section>
+</main>
+
+<section id="slow" role="alertdialog" aria-labelledby="slow-title" aria-describedby="slow-text" hidden>
+  <div class="note">
+    <h2 id="slow-title">A short stop</h2><p id="slow-text">This computer needs a smaller camera picture to keep up. The camera is still on, nothing is measured.</p>
+    <div class="actions"><button class="main" type="button" id="smaller">Try a smaller picture</button></div>
+  </div>
+</section>
+
+<aside id="mirror" hidden>
+  <video id="preview" muted playsinline autoplay aria-label="Your camera picture"></video>
+  <div class="mirror-tools">
+    <button id="hide" type="button" aria-pressed="false">Hide my picture</button>
+    <label id="pick" hidden>Camera <select id="cameras"></select></label>
+  </div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

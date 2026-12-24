@@ -1,0 +1,8 @@
+{
+  "about": "Scripted for development. These timings were not recorded from a person and no camera was used. Each entry is [start in milliseconds after the phase begins, how long the eyes are closed].",
+  "seed": 2,
+  "warmup": [[1200, 140], [2600, 140], [4000, 140], [6000, 1200]],
+  "round": [[600, 130], [2600, 150], [4900, 140], [11700, 140], [18900, 150], [25500, 130], [33000, 140], [41300, 150], [53900, 180]],
+  "roundSmiles": [[18200, 1500], [32300, 1600]],
+  "album": []
+}
